@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenzo Andani — Ekonom & Pengajar Independen</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --cream: #F5F0E8;
+    --slate: #4A6FA5;
+    --amber: #D4933A;
+    --muted: #8A9BB0;
+    --card-bg: #ffffff;
+    --border-c: #E2DCD4;
+    --text-main: #0D1B2A;
+    --text-sub: #4A5568;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border-c);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--text-sub);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  /* HERO */
+  .hero {
+    padding: 100px 40px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--slate);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-sub);
+    max-width: 520px;
+    margin-top: 20px;
+    line-height: 1.75;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--border-c);
+    border-radius: 4px;
+    color: var(--text-sub);
+    background: transparent;
+  }
+
+  .tag.accent {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-c);
+    margin: 0 40px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 72px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-c);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-c);
+    border-radius: 12px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--amber);
+  }
+
+  .stat-card .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-card .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* TEACHING */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .course-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-c);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .course-card:hover {
+    border-color: var(--slate);
+    transform: translateY(-2px);
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--slate);
+  }
+
+  .course-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .course-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .course-card p {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.7;
+  }
+
+  .course-meta {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .course-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: #EEF2F8;
+    color: var(--slate);
+    border-radius: 4px;
+  }
+
+  /* APPROACH */
+  .approach-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .approach-item .a-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    color: var(--cream);
+    font-size: 18px;
+  }
+
+  .approach-item h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .approach-item p {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.75;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .contact-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .contact-left h2 em {
+    font-style: italic;
+    color: var(--slate);
+  }
+
+  .contact-left p {
+    font-size: 15px;
+    color: var(--text-sub);
+    max-width: 360px;
+    line-height: 1.8;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 240px;
+    padding-top: 8px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-c);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .contact-info {
+    font-size: 13px;
+  }
+
+  .contact-info strong {
+    display: block;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+    font-weight: 400;
+  }
+
+  .contact-info span {
+    color: var(--text-main);
+    font-size: 14px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border-c);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    nav { padding: 12px 20px; }
+    .nav-links { gap: 16px; }
+    .hero { padding: 60px 20px 48px; }
+    section { padding: 48px 20px; }
+    .about-grid,
+    .courses-grid,
+    .approach-list { grid-template-columns: 1fr; }
+    .contact-wrap { flex-direction: column; }
+    .divider { margin: 0 20px; }
+    footer {
+      padding: 20px;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">KA</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#teaching">Pengajaran</a></li>
+    <li><a href="#approach">Pendekatan</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Ekonom &amp; Pengajar Independen</p>
+  <h1>Kenzo<br><em>Andani</em></h1>
+  <p class="hero-sub">Mahasiswa pascasarjana dan pengajar ilmu ekonomi berbasis di Jakarta Utara. Menghadirkan pengetahuan akademis ke ruang belajar non-formal yang terbuka untuk semua kalangan.</p>
+  <div class="hero-tags">
+    <span class="tag accent">Ilmu Ekonomi</span>
+    <span class="tag">Jakarta Utara</span>
+    <span class="tag">Pascasarjana</span>
+    <span class="tag">Pengajar Independen</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Tentang Saya</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Belajar dari pengalaman nyata, bukan hanya teori</h2>
+      <p>Saya adalah mahasiswa pascasarjana yang menggeluti ilmu ekonomi dan secara aktif mengajar di lingkungan non-formal di Jakarta Utara. Saya percaya bahwa pemahaman ekonomi tidak harus dibatasi oleh tembok institusi resmi.</p>
+      <p>Misi saya sederhana: menjembatani konsep-konsep ekonomi yang kompleks dengan kehidupan sehari-hari peserta didik — agar ilmu ini terasa relevan, mudah dipahami, dan berdaya guna.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Semangat mengajar setiap hari</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">JKT-U</div>
+        <div class="stat-label">Berbasis di Jakarta Utara, Indonesia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">S2</div>
+        <div class="stat-label">Sedang menempuh pendidikan pascasarjana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TEACHING -->
+<section id="teaching">
+  <p class="section-label">Materi Pengajaran</p>
+  <div class="courses-grid">
+    <div class="course-card">
+      <p class="course-num">01</p>
+      <h3>Ekonomi Mikro Dasar</h3>
+      <p>Memahami perilaku konsumen, produsen, dan mekanisme pasar. Cocok untuk pemula yang ingin mulai dari fondasi yang kuat.</p>
+      <div class="course-meta">
+        <span class="course-tag">Pemula</span>
+        <span class="course-tag">Teori</span>
+      </div>
+    </div>
+    <div class="course-card">
+      <p class="course-num">02</p>
+      <h3>Ekonomi Makro &amp; Kebijakan</h3>
+      <p>Inflasi, pertumbuhan ekonomi, pengangguran, dan bagaimana kebijakan pemerintah memengaruhi perekonomian nasional.</p>
+      <div class="course-meta">
+        <span class="course-tag">Menengah</span>
+        <span class="course-tag">Kebijakan</span>
+      </div>
+    </div>
+    <div class="course-card">
+      <p class="course-num">03</p>
+      <h3>Literasi Keuangan Pribadi</h3>
+      <p>Pengelolaan keuangan, investasi dasar, dan cara berpikir ekonomis dalam kehidupan sehari-hari — praktis dan aplikatif.</p>
+      <div class="course-meta">
+        <span class="course-tag">Semua Level</span>
+        <span class="course-tag">Praktis</span>
+      </div>
+    </div>
+    <div class="course-card">
+      <p class="course-num">04</p>
+      <h3>Ekonomi Pembangunan</h3>
+      <p>Mengkaji isu-isu pembangunan ekonomi di negara berkembang, khususnya konteks Indonesia dan tantangan kesenjangan sosial.</p>
+      <div class="course-meta">
+        <span class="course-tag">Lanjutan</span>
+        <span class="course-tag">Riset</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- APPROACH -->
+<section id="approach">
+  <p class="section-label">Pendekatan Mengajar</p>
+  <div class="approach-list">
+    <div class="approach-item">
+      <div class="a-icon">✦</div>
+      <h4>Kontekstual</h4>
+      <p>Setiap konsep selalu dikaitkan dengan kondisi nyata Indonesia — dari pasar tradisional hingga kebijakan fiskal nasional.</p>
+    </div>
+    <div class="approach-item">
+      <div class="a-icon">◈</div>
+      <h4>Inklusif</h4>
+      <p>Tidak ada syarat akademis yang ketat. Siapa pun yang ingin belajar ekonomi, ruang ini terbuka untuk mereka.</p>
+    </div>
+    <div class="approach-item">
+      <div class="a-icon">◎</div>
+      <h4>Diskusi Terbuka</h4>
+      <p>Belajar bukan tentang menghafal, tapi tentang berpikir kritis dan berani mengajukan pertanyaan yang bermakna.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Kontak</p>
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <h2>Mari belajar<br><em>bersama</em></h2>
+      <p>Tertarik ikut kelas atau ingin berdiskusi tentang ekonomi? Jangan ragu untuk menghubungi saya. Saya terbuka untuk kolaborasi, pertanyaan, dan obrolan serius tentang ilmu ekonomi.</p>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <strong>Lokasi</strong>
+          <span>Jakarta Utara, Indonesia</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🎓</div>
+        <div class="contact-info">
+          <strong>Status</strong>
+          <span>Mahasiswa Pascasarjana</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📚</div>
+        <div class="contact-info">
+          <strong>Pengajaran</strong>
+          <span>Non-formal / Independen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Kenzo Andani — Jakarta Utara</p>
+  <div class="footer-dot"></div>
+  <p>Ekonom &amp; Pengajar Independen</p>
+</footer>
+
+</body>
+</html>
